@@ -7,7 +7,7 @@ def main():
     retriever.load_documents("data/raw")
     retriever.build_index()
 
-    query = "How does radar help estimate the movement of nearby vehicles?"
+    query = "Why is time synchronization important for sensor fusion?"
 
     results = retriever.search(query, top_k=3)
 
