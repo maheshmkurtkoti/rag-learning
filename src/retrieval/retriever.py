@@ -3,6 +3,7 @@ from pathlib import Path
 import faiss
 import numpy as np
 from sentence_transformers import SentenceTransformer
+from chunking import chunk_document
 
 
 class SemanticRetriever:
@@ -37,12 +38,34 @@ class SemanticRetriever:
 
         return chunks
 
+    # implemenation 1
+
+    # def load_documents(self, directory):
+    #     documents = []
+
+    #     for path in sorted(Path(directory).glob("*.txt")):
+    #         text = path.read_text(encoding="utf-8")
+    #         documents.extend(self.chunk_text(text))
+
+    #     if not documents:
+    #         raise ValueError(f"No text documents found in {directory}")
+
+    #     self.chunks = documents
+    #     return documents
+
     def load_documents(self, directory):
         documents = []
 
         for path in sorted(Path(directory).glob("*.txt")):
             text = path.read_text(encoding="utf-8")
-            documents.extend(self.chunk_text(text))
+
+            chunks = chunk_document(
+                text=text,
+                source=path.name,
+                max_words=50,
+            )
+
+            documents.extend(chunks)
 
         if not documents:
             raise ValueError(f"No text documents found in {directory}")
@@ -54,8 +77,17 @@ class SemanticRetriever:
         if not self.chunks:
             raise ValueError("Load documents before building the index")
 
+        # implementation 1
+        # embeddings = self.model.encode(
+        #     self.chunks,
+        #     convert_to_numpy=True,
+        #     normalize_embeddings=True,
+        # )
+
+        texts = [chunk["text"] for chunk in self.chunks]
+
         embeddings = self.model.encode(
-            self.chunks,
+            texts,
             convert_to_numpy=True,
             normalize_embeddings=True,
         )
@@ -97,9 +129,19 @@ class SemanticRetriever:
             if index == -1:
                 continue
 
+            #implementation 1
+            # results.append({
+            #     "score": float(score),
+            #     "text": self.chunks[index],
+            # })
+
+            chunk = self.chunks[int(index)]
+
             results.append({
                 "score": float(score),
-                "text": self.chunks[index],
+                "text": chunk["text"],
+                "source": chunk["source"],
+                "chunk_id": chunk["chunk_id"],
+                "word_count": chunk["word_count"],
             })
-
         return results
