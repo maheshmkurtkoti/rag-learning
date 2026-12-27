@@ -1,0 +1,21 @@
+ADAS Sensor Fusion
+
+Sensor fusion combines information from multiple sensors such as cameras, radar, and lidar to build a more reliable representation of the vehicle environment.
+
+Camera systems provide rich visual information. They can identify lane markings, traffic signs, vehicles, pedestrians, and other road users. Camera performance may degrade in low light, fog, rain, or glare.
+
+Radar measures the distance and relative velocity of surrounding objects. Radar is particularly useful for detecting moving vehicles and estimating their range rate. Radar measurements may have lower angular resolution than camera observations.
+
+Lidar measures the distance to objects using laser pulses and generates a three-dimensional representation of the environment. Lidar can provide accurate geometric information but may be affected by weather and environmental conditions.
+
+Sensor fusion algorithms combine measurements from different sensors. Kalman filters and extended Kalman filters are commonly used to estimate object position and velocity over time.
+
+An object tracking system associates new sensor measurements with previously detected objects. Data association is important to maintain stable object identities across consecutive frames.
+
+Automatic Emergency Braking is an active safety function that detects potential collision threats and applies braking when necessary. AEB systems may use object detection, tracking, time-to-collision estimation, and braking control.
+
+Time synchronization between sensors is important for sensor fusion. Measurements collected at different timestamps may produce inaccurate object position and velocity estimates.
+
+Coordinate transformations are used to convert sensor measurements into a common reference frame, such as the vehicle coordinate system. Extrinsic calibration estimates the relative position and orientation of sensors mounted on the vehicle.
+
+A robust ADAS perception system should consider sensor uncertainty, false detections, missed detections, latency, and environmental conditions.
