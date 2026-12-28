@@ -53,24 +53,49 @@ class SemanticRetriever:
     #     self.chunks = documents
     #     return documents
 
-    def load_documents(self, directory):
-        documents = []
 
+    # implementation 2
+    # def load_documents(self, directory):
+    #     documents = []
+
+    #     for path in sorted(Path(directory).glob("*.txt")):
+    #         text = path.read_text(encoding="utf-8")
+
+    #         chunks = chunk_document(
+    #             text=text,
+    #             source=path.name,
+    #             max_words=50,
+    #         )
+
+    #         documents.extend(chunks)
+
+    #     if not documents:
+    #         raise ValueError(f"No text documents found in {directory}")
+
+    #     self.chunks = documents
+    #     return documents
+
+
+    def load_documents(self, directory, max_words=50):
+        documents = []
+    
         for path in sorted(Path(directory).glob("*.txt")):
             text = path.read_text(encoding="utf-8")
-
+    
             chunks = chunk_document(
                 text=text,
                 source=path.name,
-                max_words=50,
+                max_words=max_words,
             )
-
+    
             documents.extend(chunks)
-
+    
         if not documents:
             raise ValueError(f"No text documents found in {directory}")
-
+    
         self.chunks = documents
+        self.index = None
+    
         return documents
 
     def build_index(self):
